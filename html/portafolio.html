@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PIXEA</title>
+<link rel="icon" type="image/png" href="../imagen/logo.png">
+
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8", // Apple-ish light gray
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", 
+                        "lg": "0.75rem", // Slightly more rounded for Apple feel
+                        "xl": "1rem", 
+                        "2xl": "1.5rem", 
+                        "3xl": "2rem", 
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 15px rgba(19, 127, 236, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Hide scrollbar for category chips but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Custom Hover Effect for Cards */
+        .card-hover:hover .card-image {
+            transform: scale(1.05);
+        }
+        .card-hover:hover .card-overlay {
+            opacity: 1;
+        }
+    </style>
+
+
+</head>
+
+
+
+
+
+
+
+<!-- BOTÓN FLOTANTE -->
+<button
+  onclick="openModal()"
+  class="fixed bottom-6 right-6 z-40
+         flex items-center gap-3
+         bg-white/80 backdrop-blur-xl
+         border border-gray-200
+         rounded-full px-4 py-3
+         shadow-lg hover:shadow-2xl
+         transition-all duration-300 hover:scale-105"
+>
+  <span class="text-sm font-medium text-gray-900 hidden sm:block">
+    Contacto
+  </span>
+  <div class="w-11 h-11 rounded-full bg-green-500 flex items-center justify-center">
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+      class="w-6 h-6"
+    />
+  </div>
+</button>
+
+<!-- MODAL / iOS SHEET -->
+<div
+  id="waModal"
+  class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center
+         bg-black/30 backdrop-blur-sm"
+>
+  <div
+    id="waSheet"
+    class="w-full sm:max-w-sm mx-4
+           bg-white rounded-t-3xl sm:rounded-3xl
+           p-6 shadow-2xl
+           transform translate-y-full sm:translate-y-0
+           transition-transform duration-300 ease-out"
+  >
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-semibold text-gray-900">
+        Hablemos por WhatsApp
+      </h2>
+      <button onclick="closeModal()" class="text-gray-400 text-2xl">×</button>
+    </div>
+
+    <p class="text-sm text-gray-600 mb-6">
+      Atención rápida y personalizada.
+    </p>
+
+    <div class="flex flex-col gap-3">
+      <a
+        href="https://wa.me/5493510000000?text=Hola%20quiero%20hacer%20una%20consulta"
+        target="_blank"
+        class="bg-green-500 text-white py-3 rounded-xl
+               text-center font-medium hover:bg-green-600 transition"
+      >
+        Abrir WhatsApp
+      </a>
+
+      <button
+        onclick="copyNumber()"
+        class="border border-gray-300 py-3 rounded-xl
+               text-gray-900 hover:bg-gray-100 transition"
+      >
+        Copiar número
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- whatsapp -->
+<script>
+  const modal = document.getElementById('waModal');
+  const sheet = document.getElementById('waSheet');
+
+  function openModal() {
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    setTimeout(() => sheet.classList.remove('translate-y-full'), 10);
+  }
+
+  function closeModal() {
+    sheet.classList.add('translate-y-full');
+    setTimeout(() => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }, 300);
+  }
+
+  function copyNumber() {
+    navigator.clipboard.writeText('+54 9 3512698844');
+    alert('Número copiado');
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+</script>
+
+
+
+
+
+
+
+
+
+  <!-- Body cuerpo competo de la pagina -->
+  <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-500">
+      
+    
+    <!-- Header Navegacion de la pagina -->
+    <header class="sticky top-0 z-50 w-full bg-white/70 dark:bg-background-dark/70 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    
+       <!-- Logo / Marca -->
+       <div class="flex items-center">
+        <a href="../index.html" class="block">
+          <img 
+          src="../imagen/pixea.png" 
+          alt="Pixea Logo" 
+          class="h-10 md:h-12 w-auto object-contain hover:opacity-80 transition-opacity dark:brightness-0 dark:invert"
+        >
+        </a>
+      </div>
+    
+        <!-- Navegación Desktop -->
+        <nav class="hidden md:flex gap-8 text-sm font-medium">
+          <a href="../index.html" class="text-primary hover:text-blue-600 transition-colors">Inicio</a>
+          <a href="servicios.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Servicios</a>
+          <a href="portafolio.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Proyectos</a>
+          <a href="nosotros.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Nosotros</a>
+          <a href="contacto.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Contacto</a>
+        </nav>
+    
+        <!-- Botones Desktop -->
+        <div class="hidden md:flex items-center gap-4">
+          <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+            <span class="material-symbols-outlined">contrast</span>
+          </button>
+    
+          <a href="contacto.html" class="bg-black dark:bg-white text-white dark:text-black px-6 py-2 rounded-full text-xs font-bold hover:bg-primary dark:hover:bg-primary dark:hover:text-white transition-all shadow-lg">
+            Cotizar
+          </a>
+        </div>
+    
+        <!-- Menú Mobile -->
+        <div class="md:hidden flex items-center gap-4">
+          <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+            <span class="material-symbols-outlined">contrast</span>
+          </button>
+    
+          <button id="mobile-menu-btn" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+    
+      <!-- Menú Mobile Desplegable Centrado -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800">
+        <nav class="flex flex-col items-center px-6 py-10 gap-6 bg-white/70 backdrop-blur-md">
+
+          <div class="flex flex-col items-center gap-5 tracking-tight">
+            <a href="../index.html" class="text-slate-900 opacity-80 hover:opacity-100 transition-opacity text-[17px]">Inicio</a>
+            
+            <a href="servicios.html" class="text-slate-900 opacity-80 hover:opacity-100 transition-opacity text-[17px]">Servicios</a>
+            <a href="portafolio.html" class="text-slate-900 opacity-80 hover:opacity-100 transition-opacity text-[17px]">Proyectos</a>
+            <a href="nosotros.html" class="text-slate-900 opacity-80 hover:opacity-100 transition-opacity text-[17px]">Nosotros</a>
+            <a href="contacto.html" class="text-slate-900 opacity-80 hover:opacity-100 transition-opacity text-[17px]">Contacto</a>
+          </div>
+        
+          <a href="contacto.html" class="mt-4 px-5 py-1.5 rounded-full bg-[#0071e3] text-white text-[14px] font-medium">
+            Cotizar
+          </a>
+        </nav>
+      </div>
+    </header>
+    
+    <script>
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+    
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Main Content -->
+<main class="flex-grow">
+
+<!-- Hero Section (Apple-style Typography) -->
+<section class="relative flex flex-col items-center justify-center px-6 py-24 text-center md:py-32 bg-white dark:bg-transparent">
+<div class="max-w-4xl space-y-6">
+<h1 class="text-5xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white sm:text-7xl">
+                        Visual Impact.<br/>
+<span class="text-gray-400 dark:text-gray-500">Crafted Precision.</span>
+</h1>
+<p class="mx-auto max-w-2xl text-lg font-normal leading-relaxed text-gray-500 dark:text-gray-400 md:text-xl">
+                        A curated gallery of our finest commercial signage and architectural graphics. Designed to elevate brands in physical spaces.
+                    </p>
+</div>
+</section>
+
+</div>
+</div>
+<!-- Bento/Masonry Grid -->
+<section class="px-6 py-12 md:px-12 lg:px-20">
+<div class="mx-auto grid max-w-[1400px] grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 auto-rows-[300px] md:auto-rows-[340px]">
+<!-- Item 1: Large Feature (2x2) -->
+<div class="group card-hover relative col-span-1 row-span-1 sm:col-span-2 sm:row-span-2 cursor-pointer overflow-hidden rounded-3xl bg-gray-100 shadow-sm transition-all duration-500 hover:shadow-soft">
+<div class="card-image h-full w-full bg-cover bg-center transition-transform duration-700 ease-out" data-alt="Modern restaurant storefront with neon signage at night" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDTr843bQe4bvRJBy9KvhEJaBwRs8maUEU7tKPtuFrmnswVIWO9hm5iPV6LVh2FVugUve5EMxX347yPN7gOcD8gGUgil2dPuy0m1FfpAha_LEH64tzsvd9We4orwBN3ZoH2bESuwYZuPsu1Po9U9xd7Rt9lQIGxB71YpUkGv8tDIf_8o_Weu3ZlzOcFykeIfnTSVoWN7JndVIiwMB-XlygZjLbR9z_p7hRep4y0rL9GZjPBz-zs0xPp6M5nCwa7cnSQfX3CnVR10dw');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-8 text-white">
+<p class="mb-2 text-sm font-medium uppercase tracking-wider text-white/80">Hospitality • Tokyo</p>
+<h3 class="text-3xl font-bold leading-tight">Neon District<br/>Revitalization</h3>
+<div class="mt-4 flex items-center gap-2 text-sm font-medium opacity-0 transition-all duration-300 group-hover:translate-x-2 group-hover:opacity-100 text-primary">
+                                View Case Study <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Item 2: Vertical Portrait (1x2) -->
+<div class="group card-hover relative col-span-1 row-span-1 sm:row-span-2 cursor-pointer overflow-hidden rounded-3xl bg-gray-100 shadow-sm hover:shadow-soft">
+<div class="card-image h-full w-full bg-cover bg-center transition-transform duration-700 ease-out" data-alt="Vertical wayfinding totem in a modern park" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBpBcBoqySIVP1fI8OCh123wmNG6kqcS6zB8wCIB1eEn5zwcJdZOnc5-ekrDHgd4SBK2PfFftgP0rNLvWlKVrTkzUm7eU_iDwhxHDAq7ers-xhv8b1v7Lhb_Ez9uVBfJcFUUsp3gn7wENZZy--_cl0wa3qpM5hXoM3WGPekTvZ940TzCwOcaSXBpXL4vvR5yo2e43x6Dgv-2fH46yTHBEJktH5T7p2jIXxP3vyjRsCFS3LMtma4vZ8mQGaLw2cEM5R12O3f9OUCiMc');"></div>
+<div class="absolute inset-0 bg-black/10 transition-colors duration-300 group-hover:bg-black/20"></div>
+<div class="absolute bottom-6 left-6 right-6 rounded-2xl bg-white/90 dark:bg-black/80 backdrop-blur-md p-4 opacity-0 transform translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+<h4 class="text-lg font-bold text-black dark:text-white">Apex Tower</h4>
+<p class="text-sm text-gray-500">Wayfinding Systems</p>
+</div>
+</div>
+<!-- Item 3: Standard (1x1) -->
+<div class="group card-hover relative col-span-1 row-span-1 cursor-pointer overflow-hidden rounded-3xl bg-white dark:bg-gray-900 shadow-sm hover:shadow-soft">
+<div class="card-image h-full w-full bg-cover bg-center transition-transform duration-700 ease-out" data-alt="Minimalist wall signage for a tech company" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjTa1g4bHvonrz00_y6uouGg2S44Orr4UVWHJ9bloN8tpeHebvGtHYTcoCsGEWQcfcf8IAREb0GxNbLvmCvCG8NTEsB6cLEd4zMct8EH7MfVHcmnmwWl_GuF2q_mO2NzhAk-0J6oOaBOdB8JhUlwiT-7jZ2bOEjwc_pEylkabCn1AaMyPuNUNML_aki_qUraMJw3bBT73Ubbot0-J0tzXd2N-7ssFv41dIoBovRh7w3zSwJBMoo-mOIx-LKzCogr4X43kTYRcbyfc');"></div>
+<div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+<span class="rounded-full bg-white/20 p-3 text-white backdrop-blur-sm">
+<span class="material-symbols-outlined">visibility</span>
+</span>
+</div>
+</div>
+<!-- Item 4: Standard (1x1) - Text Heavy / Minimal Image -->
+<div class="group relative col-span-1 row-span-1 cursor-pointer overflow-hidden rounded-3xl bg-white dark:bg-[#1c2630] p-6 shadow-sm hover:shadow-soft flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="h-12 w-12 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<span class="rounded-full border border-gray-200 px-3 py-1 text-xs font-medium dark:border-gray-700">Concept</span>
+</div>
+<div>
+<h4 class="text-xl font-bold text-black dark:text-white mb-2">Mono Architect</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-3">Exploration of material finishes for the new Mono headquarters entrance.</p>
+</div>
+</div>
+<!-- Item 5: Wide (2x1) -->
+<div class="group card-hover relative col-span-1 sm:col-span-2 row-span-1 cursor-pointer overflow-hidden rounded-3xl bg-gray-100 shadow-sm hover:shadow-soft">
+<div class="card-image h-full w-full bg-cover bg-center transition-transform duration-700 ease-out" data-alt="Interior wall graphic with 3D lettering" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAMjrbL3PvA9c37Lb94Jh7Mme9KQoVW6hRGtO1RxC5-viYdlwkwX1nwYLRIQUBYwky_k0PLSu1u4XHKhAGIdmCrPkLhscBcEBL2j2bqLJb44bdYxjynZEYPFSbZg4ZzdvVwr_JWVVgNcDNeyyZOHGC7tbp6dYQAnCLJ6weJZQFfwBn2ikTl_rLmxTeYYU_Mm9ZtSiD74xJMzz05307meUdz3Ci0cyc7-jANP1_uxKr--Ln2n2ji4ByrQLKE3SiSUuKcC9RfTSLsR3o');"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h3 class="text-2xl font-bold text-white">Luxe Hotel Entrance</h3>
+<p class="text-white/80 text-sm">Interior • London</p>
+</div>
+</div>
+<!-- Item 6: Standard (1x1) -->
+<div class="group card-hover relative col-span-1 row-span-1 cursor-pointer overflow-hidden rounded-3xl bg-gray-100 shadow-sm hover:shadow-soft">
+<div class="card-image h-full w-full bg-cover bg-center transition-transform duration-700 ease-out" data-alt="Digital retail display showing fashion advertisement" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvWRx34Uui_TYqhF-MNqwGsLCVPCWvSSLKMpf3z-v2DagTuPI8HLgS6mRUQ8TefMYpWUlJ8pPYlPNa0-56mcu0un0S4_xQk3qvSW-aCGD80f8GOF4o8uFO8A3M2PnyaGZZ2Xfv0PMnmgexgdbAhi_Ml3FzFXLb2v3TzIKmVW9b-acLS92kZUVIFhQPWJn-ni1GfQvRnusSfGxKelOnaoeErnGWk23A7ZGYqvKe9fgK4BKLpkNyUffIUxssYXXk8GhKMUQf1JhywLs');"></div>
+<div class="absolute top-4 right-4 rounded-full bg-white/20 p-2 backdrop-blur-md">
+<span class="material-symbols-outlined text-white text-[20px]">play_circle</span>
+</div>
+<div class="absolute bottom-6 left-6">
+<p class="text-white font-semibold drop-shadow-md">Nike Digital</p>
+</div>
+</div>
+<!-- Item 7: Large (2x2) -->
+<div class="group card-hover relative col-span-1 sm:col-span-2 row-span-1 sm:row-span-2 cursor-pointer overflow-hidden rounded-3xl bg-gray-100 shadow-sm hover:shadow-soft">
+<div class="card-image h-full w-full bg-cover bg-center transition-transform duration-700 ease-out" data-alt="Large outdoor billboard on a modern building facade" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAyk_1vpHFFjsGxn7BOiyzMoxSM2Vfx6rXJUDxTZvA4VpmE2Zn4eYWAoyJxfnXKR8Cs25sy1tfjX2EsCD-5MCd7IeWuUZ8Kkx0BOHuxczusp4CfWKABTYawXmfoWcuoJFF2MDVHoob5eHZCwjMXgLUYN1HGNbiERbNGhxxLx1abpl53rPn6q-quq8d3phDLnntDaZiG5LbRDPRmzQUi_dGndRcnSTgRa9c66O740TzvzSC5t3lUDsvzfUav6WarbVxelP2skgdpGd8');"></div>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+<div class="absolute bottom-0 left-0 w-full p-8 bg-gradient-to-t from-black/80 to-transparent">
+<div class="flex justify-between items-end">
+<div>
+<h3 class="text-3xl font-bold text-white">Metropolis Event</h3>
+<p class="text-white/80 mt-1">Large Format • Paris</p>
+</div>
+<div class="h-10 w-10 rounded-full bg-white flex items-center justify-center text-black opacity-0 transform translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+<span class="material-symbols-outlined">arrow_outward</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 8: Standard (1x1) -->
+<div class="group card-hover relative col-span-1 row-span-1 cursor-pointer overflow-hidden rounded-3xl bg-white dark:bg-gray-900 shadow-sm hover:shadow-soft">
+<div class="card-image h-full w-full bg-cover bg-center transition-transform duration-700 ease-out" data-alt="Abstract colorful light installation" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuATCsQ_JxrSp46JbZ5rXN8VVNIlFls80KhvDLwFSdFNUEM7rOxlA4vUkNUgUwmdfHHnzes0EJZpRwsj9CeXWAEC_g-jYlRjopc-VQAuZgaw6gwnKt5KZAZbHTuUZenTYgMgdOrDEhD701KOG0AObvDW7Cmv6pP9vlgwC0FfJhmAVi5wWbtp7g2EYGpvqJLdDJXAxMY_mXuM1Ii-LBvHbKGgJxNy-lCXxrZycYFIMpyXZfTQwO5PyyfL31AGh3hLASadqqyj4swgqmA');"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center bg-black/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100 text-center p-4">
+<h4 class="text-white font-bold text-lg">Prism Labs</h4>
+<p class="text-white/70 text-sm">Light Installation</p>
+</div>
+</div>
+</div>
+<div class="mt-16 flex justify-center">
+<button class="flex items-center gap-2 text-primary hover:underline underline-offset-4 font-medium transition-all">
+                        Load more projects 
+                        <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="bg-gray-100 dark:bg-gray-900/50 py-24">
+<div class="layout-container flex flex-col items-center justify-center px-4 text-center">
+<h2 class="max-w-[720px] text-4xl font-bold tracking-tight text-[#0d141b] dark:text-white sm:text-5xl">
+                        Have a project in mind?
+                    </h2>
+<p class="mt-4 max-w-[600px] text-lg text-gray-500 dark:text-gray-400">
+                        From initial concept to final installation, we bring your brand's physical presence to life.
+                    </p>
+<div class="mt-10">
+<button class="inline-flex h-12 min-w-[160px] items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-white shadow-lg shadow-blue-500/30 transition-all hover:bg-blue-600 hover:scale-105 hover:shadow-blue-500/50">
+                            Start a Project
+                        </button>
+</div>
+</div>
+</section>
+</main>
+
+
+
+
+
+
+
+
+
+<!-- Minimalist Footer -->
+  <!-- Footer pie de pagina -->
+  <footer class="w-full bg-background-light dark:bg-background-dark py-16 px-6 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-12">
+      
+      <!-- Logo y descripción -->
+      <div class="flex flex-col items-center text-center gap-4"> 
+
+        <a href="../index.html" class="transition-transform duration-500 hover:scale-[1.02] flex justify-center">
+          <img 
+            src="../imagen/pixeaylogo.png" 
+            alt="Pixea Logo" 
+            class="h-24 md:h-32 w-auto object-contain dark:brightness-0 dark:invert"
+          >
+        </a>
+      
+        <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-[280px] font-light opacity-80">
+          Elevando la identidad visual corporativa a través del diseño y la precisión.
+        </p>
+      </div>
+  
+      <!-- Navegación -->
+      <div class="flex flex-col items-center md:items-start text-center md:text-left gap-3">
+        <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-900 dark:text-white">Navegación</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="../index.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Inicio</a></li>
+          <li><a href="servicios.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Servicios</a></li>
+          <li><a href="portafolio.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Proyectos</a></li>
+          <li><a href="contacto.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Contacto</a></li>
+        </ul>
+      </div>
+  
+      <!-- Redes -->
+      <div class="flex flex-col items-center md:items-start text-center md:text-left gap-3">
+        <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-900 dark:text-white">Síguenos</h4>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+            <span class="material-symbols-outlined text-xl">share</span>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+            <span class="material-symbols-outlined text-xl">photo_camera</span>
+          </a>
+        </div>
+      </div>
+  
+    </div>
+  
+    <!-- Derechos reservados -->
+    <div class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 text-center">
+      <p class="text-xs text-slate-400 font-medium">
+        © 2026 PIXEA Inc. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+</div>
+</body></html>

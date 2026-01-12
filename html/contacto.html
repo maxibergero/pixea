@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PIXEA</title>
+<link rel="icon" type="image/png" href="/imagen/logo.png">
+
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f5f5f7", /* Apple-ish light gray */
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.375rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+
+      
+
+<!-- Navbar -->
+
+
+
+  <!-- Body cuerpo competo de la pagina -->
+  <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white transition-colors duration-500">
+      
+    
+    <!-- Header Navegacion de la pagina -->
+    <header class="sticky top-0 z-50 w-full bg-white/70 dark:bg-background-dark/70 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    
+        
+         <!-- Logo / Marca -->
+         <div class="flex items-center">
+          <a href="../index.html" class="block">
+            <img 
+            src="../imagen/pixea.png" 
+            alt="Pixea Logo" 
+            class="h-10 md:h-12 w-auto object-contain hover:opacity-80 transition-opacity dark:brightness-0 dark:invert"
+          >
+          </a>
+        </div>
+    
+        <!-- Navegación Desktop -->
+        <nav class="hidden md:flex gap-8 text-sm font-medium">
+          <a href="../index.html" class="text-primary hover:text-blue-600 transition-colors">Inicio</a>
+          <a href="servicios.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Servicios</a>
+          <a href="portafolio.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Proyectos</a>
+          <a href="nosotros.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Nosotros</a>
+          <a href="contacto.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Contacto</a>
+        </nav>
+    
+        <!-- Botones Desktop -->
+        <div class="hidden md:flex items-center gap-4">
+          <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+            <span class="material-symbols-outlined">contrast</span>
+          </button>
+    
+          <a href="contacto.html" class="bg-black dark:bg-white text-white dark:text-black px-6 py-2 rounded-full text-xs font-bold hover:bg-primary dark:hover:bg-primary dark:hover:text-white transition-all shadow-lg">
+            Cotizar
+          </a>
+        </div>
+    
+        <!-- Menú Mobile -->
+        <div class="md:hidden flex items-center gap-4">
+          <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+            <span class="material-symbols-outlined">contrast</span>
+          </button>
+    
+          <button id="mobile-menu-btn" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+    
+      <!-- Menú Mobile Desplegable Centrado -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800">
+        <nav class="flex flex-col items-center px-6 py-10 gap-6 bg-white/70 backdrop-blur-md">
+
+          <div class="flex flex-col items-center gap-5 tracking-tight">
+            <a href="../index.html" class="text-slate-900 opacity-80 hover:opacity-100 transition-opacity text-[17px]">Inicio</a>
+            
+            <a href="servicios.html" class="text-slate-900 opacity-80 hover:opacity-100 transition-opacity text-[17px]">Servicios</a>
+            <a href="portafolio.html" class="text-slate-900 opacity-80 hover:opacity-100 transition-opacity text-[17px]">Proyectos</a>
+            <a href="nosotros.html" class="text-slate-900 opacity-80 hover:opacity-100 transition-opacity text-[17px]">Nosotros</a>
+            <a href="contacto.html" class="text-slate-900 opacity-80 hover:opacity-100 transition-opacity text-[17px]">Contacto</a>
+          </div>
+        
+          <a href="contacto.html" class="mt-4 px-5 py-1.5 rounded-full bg-[#0071e3] text-white text-[14px] font-medium">
+            Cotizar
+          </a>
+        </nav>
+      </div>
+    </header>
+    
+    <script>
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+    
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="pt-16 pb-12 sm:pt-24 sm:pb-16 px-4">
+<div class="mx-auto max-w-3xl text-center">
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white mb-6">
+                        Contacto
+                    </h1>
+<p class="text-lg sm:text-xl text-slate-500 dark:text-slate-400 font-normal max-w-2xl mx-auto leading-relaxed">
+                        Estamos listos para dar vida a la imagen de tu negocio. Cuéntanos qué necesitas y diseñaremos una solución a medida.
+                    </p>
+</div>
+</section>
+<!-- Split Layout: Info & Form -->
+<section class="pb-24 px-4 sm:px-6 lg:px-8">
+<div class="mx-auto max-w-7xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+<!-- Contact Info Column -->
+<div class="lg:col-span-5 flex flex-col gap-10">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 tracking-tight">Información de contacto</h2>
+<p class="text-slate-600 dark:text-slate-400 mb-8">
+                                    Si prefieres una conversación directa o visitarnos, aquí tienes nuestros datos.
+                                </p>
+<div class="space-y-6">
+<!-- Phone -->
+<div class="flex items-start gap-4 p-4 rounded-2xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 shadow-sm transition-transform hover:-translate-y-1">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<h3 class="text-base font-semibold text-slate-900 dark:text-white">Llámanos</h3>
+<p class="mt-1 text-slate-500 dark:text-slate-400 text-sm">Disponible de Lunes a Viernes, 9am - 6pm.</p>
+<a class="mt-2 block text-primary font-medium hover:underline" href="https://wa.me/+5493512698844">+5493512698844</a>
+</div>
+</div>
+<!-- Email -->
+<div class="flex items-start gap-4 p-4 rounded-2xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 shadow-sm transition-transform hover:-translate-y-1">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<h3 class="text-base font-semibold text-slate-900 dark:text-white">Escríbenos</h3>
+<p class="mt-1 text-slate-500 dark:text-slate-400 text-sm">Te responderemos en menos de 24 horas.</p>
+<a class="mt-2 block text-primary font-medium hover:underline" href="mailto:bergero.m27@gmail.com">bergero.m27@gmail.com</a>
+</div>
+</div>
+<!-- Location -->
+<div class="flex items-start gap-4 p-4 rounded-2xl bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 shadow-sm transition-transform hover:-translate-y-1">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<h3 class="text-base font-semibold text-slate-900 dark:text-white">Visítanos</h3>
+<p class="mt-1 text-slate-500 dark:text-slate-400 text-sm">Calle Hernando de Magallanes 3658<br/> B° San Martin Norte - Córdoba Argentina</p>
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+<!-- Map Image Placeholder -->
+<a 
+  href="https://www.google.com/maps/place/Hernando+de+Magallanes+3658,+X5008+C%C3%B3rdoba/@-31.3720876,-64.2098674,17z/data=!3m1!4b1!4m6!3m5!1s0x94329902e44d65e5:0x626ee4c7f560a64b!8m2!3d-31.3720877!4d-64.2049965!16s%2Fg%2F11vstp_9w2?entry=ttu&g_ep=EgoyMDI2MDEwNC4wIKXMDSoASAFQAw%3D%3D" 
+  target="_blank"
+  class="block"
+>
+  <div class="relative w-full h-64 rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700 cursor-pointer">
+    
+    <img 
+      alt="Ubicación en Google Maps"
+      class="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity"
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdJoU8Je2I6HK6tS7I5FnfDMnDh0jvqJ2_bms0UdZNrdq7mPq3bo_XWUXP2Y95jyzX-qFigK2FPWc16d_JPSGx8ZCse4lnj5Xxd0Wzon-Em0mH6UurO4EZyouU7S54-ckfq3w3eKy9eYNOVn6pYsCiDeN8OFS90e_vpFRLSDEA0mMv2069OQOp5SE_e1JT5cdDrQtl--mRURfWDCSRINzF88mmxPSTtix5Wf4ArYVC185Fl40KeRLjbaVYRMrbOiiT2F8Oa5chqsA"
+    />
+
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent flex items-end p-6">
+      <span class="text-white font-medium flex items-center gap-2 text-sm backdrop-blur-sm bg-white/20 px-3 py-1 rounded-full">
+        <span class="material-symbols-outlined text-[18px]">map</span>
+        Ver ubicación en Google Maps
+      </span>
+    </div>
+
+  </div>
+</a>
+</div>
+</div>
+
+
+
+
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script type="text/javascript">
+  (function() {
+    // REEMPLAZA "TU_PUBLIC_KEY" con la llave que está en tu cuenta de EmailJS -> Account -> Public Key
+    emailjs.init("0i_DyOQrPpnj-Ot1A");
+  })();
+</script>
+
+<div class="text-center py-12">
+  <h2 class="font-semibold text-[28px] sm:text-[32px] leading-snug tracking-tight text-slate-900 dark:text-white">
+    Solicitar presupuesto
+  </h2>
+</div>
+
+
+
+
+
+
+
+
+<form id="contact-form" class="space-y-6">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Nombre completo</label>
+      <input class="w-full rounded-lg border-slate-300 bg-white dark:bg-slate-900 dark:border-slate-600 text-slate-900 dark:text-white h-12 px-4 shadow-sm" 
+             id="from_name" name="from_name" type="text" placeholder="Tu nombre" required />
+    </div>
+
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Correo electrónico</label>
+      <input class="w-full rounded-lg border-slate-300 bg-white dark:bg-slate-900 dark:border-slate-600 text-slate-900 dark:text-white h-12 px-4 shadow-sm" 
+             id="user_email" name="user_email" type="email" placeholder="tu@email.com" required />
+    </div>
+  </div>
+
+  <div class="space-y-2">
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Tipo de servicio</label>
+    <select class="w-full rounded-lg border-slate-300 bg-white dark:bg-slate-900 dark:border-slate-600 text-slate-900 dark:text-white h-12 px-4 appearance-none" 
+            name="service_type" required>
+        <option value="Cartelería Exterior">Cartelería Exterior</option>
+        <option value="Rótulos Luminosos">Rótulos Luminosos</option>
+        <option value="Vinilos Decorativos">Vinilos Decorativos</option>
+        <option value="Otro">Otro</option>
+    </select>
+  </div>
+
+  <div class="space-y-2">
+    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300">Detalles del proyecto</label>
+    <textarea class="w-full rounded-lg border-slate-300 bg-white dark:bg-slate-900 dark:border-slate-600 text-slate-900 dark:text-white p-4 shadow-sm" 
+              name="message" rows="5" placeholder="Cuéntanos más..." required></textarea>
+  </div>
+
+  <div class="pt-4">
+    <button id="submit-btn" class="group flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 h-12 px-8 text-base font-bold text-white shadow-lg transition-all hover:bg-blue-700" type="submit">
+      <span id="btn-text">Enviar Mensaje</span>
+    </button>
+  </div>
+</form>
+
+<script>
+  const btn = document.getElementById('submit-btn');
+  const btnText = document.getElementById('btn-text');
+
+  document.getElementById('contact-form').addEventListener('submit', function(event) {
+    event.preventDefault(); // Evita que la página se refresque
+
+    // Feedback visual para el usuario
+    btnText.innerText = 'Enviando...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+
+    // REEMPLAZA ESTOS DOS VALORES:
+    const serviceID = 'service_e7nstox'; 
+    const templateID = 'template_6y2t9go';
+
+    emailjs.sendForm(serviceID, templateID, this)
+      .then(() => {
+        btnText.innerText = '¡Mensaje Enviado!';
+        btn.classList.remove('bg-blue-600');
+        btn.classList.add('bg-green-600');
+        this.reset(); // Limpia los campos del formulario
+        
+        setTimeout(() => {
+          btnText.innerText = 'Enviar Mensaje';
+          btn.classList.remove('bg-green-600');
+          btn.classList.add('bg-blue-600');
+          btn.disabled = false;
+          btn.style.opacity = '1';
+        }, 4000); // Vuelve al estado normal después de 4 segundos
+        
+      }, (err) => {
+        btnText.innerText = 'Error al enviar';
+        btn.classList.add('bg-red-600');
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        alert("Ocurrió un error: " + JSON.stringify(err));
+      });
+  });
+</script>
+
+
+
+
+
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- Minimal Footer -->
+  <!-- Footer pie de pagina -->
+  <footer class="w-full bg-background-light dark:bg-background-dark py-16 px-6 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-12">
+      
+      <!-- Logo y descripción -->
+      <div class="flex flex-col items-center text-center gap-4"> 
+
+        <a href="../index.html" class="transition-transform duration-500 hover:scale-[1.02] flex justify-center">
+          <img 
+            src="../imagen/pixeaylogo.png" 
+            alt="Pixea Logo" 
+            class="h-24 md:h-32 w-auto object-contain dark:brightness-0 dark:invert"
+          >
+        </a>
+      
+        <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-[280px] font-light opacity-80">
+          Elevando la identidad visual corporativa a través del diseño y la precisión.
+        </p>
+      </div>
+  
+      <!-- Navegación -->
+      <div class="flex flex-col items-center md:items-start text-center md:text-left gap-3">
+        <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-900 dark:text-white">Navegación</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="../index.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Inicio</a></li>
+          <li><a href="servicios.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Servicios</a></li>
+          <li><a href="portafolio.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Proyectos</a></li>
+          <li><a href="contacto.html" class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Contacto</a></li>
+        </ul>
+      </div>
+  
+      <!-- Redes -->
+      <div class="flex flex-col items-center md:items-start text-center md:text-left gap-3">
+        <h4 class="text-xs font-semibold uppercase tracking-wide text-slate-900 dark:text-white">Síguenos</h4>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+            <span class="material-symbols-outlined text-xl">share</span>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+            <span class="material-symbols-outlined text-xl">photo_camera</span>
+          </a>
+        </div>
+      </div>
+  
+    </div>
+  
+    <!-- Derechos reservados -->
+    <div class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 text-center">
+      <p class="text-xs text-slate-400 font-medium">
+        © 2026 PIXEA Inc. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+</div>
+</body></html>
